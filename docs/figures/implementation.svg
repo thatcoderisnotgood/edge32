@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="340" viewBox="0 0 940 340">
+  <rect width="940" height="340" rx="14" fill="#0b1727"/>
+  <g font-family="Arial,sans-serif" fill="#e6f4ff">
+    <text x="28" y="36" font-size="21" font-weight="bold">FPGA implementation snapshot</text>
+    <text x="28" y="58" font-size="13" fill="#9bb2c9">Vivado 2026.2 · Artix-7 · 10 ns clock constraint</text>
+    <text x="28" y="95" font-size="16" font-weight="bold">Placed resource utilization</text>
+    <text x="505" y="95" font-size="16" font-weight="bold">Setup slack (ns)</text>
+    <g font-size="13">
+      <text x="28" y="132">LUTs</text>
+      <text x="28" y="174">Registers</text>
+      <text x="28" y="216">DSPs</text>
+      <text x="28" y="258">BRAM tiles</text>
+    </g>
+    <g fill="#21344b">
+      <rect x="125" y="118" width="220" height="17" rx="3"/>
+      <rect x="125" y="160" width="220" height="17" rx="3"/>
+      <rect x="125" y="202" width="220" height="17" rx="3"/>
+      <rect x="125" y="244" width="220" height="17" rx="3"/>
+    </g>
+    <g fill="#42e4b0">
+      <rect x="125" y="118" width="38.4" height="17" rx="3"/>
+      <rect x="125" y="160" width="12.9" height="17" rx="3"/>
+      <rect x="125" y="202" width="38.5" height="17" rx="3"/>
+    </g>
+    <g font-size="12" fill="#b5cbdf">
+      <text x="354" y="131">1397 / 8000</text>
+      <text x="354" y="173">940 / 16000</text>
+      <text x="354" y="215">7 / 40</text>
+      <text x="354" y="257">0 / 20</text>
+    </g>
+    <path d="M535 180 H900 M800 112 V224" stroke="#61798f" fill="none"/>
+    <rect x="550" y="130" width="250" height="22" rx="3" fill="#e3a657"/>
+    <rect x="800" y="191" width="15" height="22" rx="3" fill="#42e4b0"/>
+    <g font-size="12">
+      <text x="550" y="122" fill="#efbd7c">−0.308 · earlier video snapshot</text>
+      <text x="800" y="238" fill="#42e4b0" text-anchor="middle">+0.018 · routed</text>
+      <text x="800" y="174" fill="#9bb2c9" text-anchor="middle">0</text>
+    </g>
+    <text x="28" y="309" font-size="13" fill="#9bb2c9">Routed power estimate 0.074 W · medium confidence · no simulation activity file</text>
+  </g>
+</svg>

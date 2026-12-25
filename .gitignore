@@ -1,0 +1,12 @@
+*.cache/
+*.hw/
+*.ioplanning/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+build/
+*.jou
+*.log
+*.str
+__pycache__/

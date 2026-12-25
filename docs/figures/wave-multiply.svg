@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="514" viewBox="0 0 1060 514">
+<rect width="1060" height="514" rx="12" fill="#0b1727"/>
+<text x="20" y="30" fill="#e6f4ff" font-family="sans-serif" font-size="19" font-weight="bold">Multiply and pipeline stall</text>
+<text x="20" y="51" fill="#8faac4" font-family="sans-serif" font-size="12">Recorded XSim behavioral simulation · time in ns</text>
+<path d="M158.0 76 V494" stroke="#263a50"/>
+<text x="158.0" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">40</text>
+<path d="M268.2 76 V494" stroke="#263a50"/>
+<text x="268.2" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">60</text>
+<path d="M378.5 76 V494" stroke="#263a50"/>
+<text x="378.5" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">80</text>
+<path d="M488.8 76 V494" stroke="#263a50"/>
+<text x="488.8" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">100</text>
+<path d="M599.0 76 V494" stroke="#263a50"/>
+<text x="599.0" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">120</text>
+<path d="M709.2 76 V494" stroke="#263a50"/>
+<text x="709.2" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">140</text>
+<path d="M819.5 76 V494" stroke="#263a50"/>
+<text x="819.5" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">160</text>
+<path d="M929.8 76 V494" stroke="#263a50"/>
+<text x="929.8" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">180</text>
+<path d="M1040.0 76 V494" stroke="#263a50"/>
+<text x="1040.0" y="71" text-anchor="middle" fill="#9bb2c9" font-family="monospace" font-size="11">200</text>
+<text x="14" y="104" fill="#d6e7f7" font-family="monospace" font-size="13">clk</text>
+<path d=" M158.0,114 H185.6 V91 M185.6,91 H213.1 V114 M213.1,114 H240.7 V91 M240.7,91 H268.2 V114 M268.2,114 H295.8 V91 M295.8,91 H323.4 V114 M323.4,114 H350.9 V91 M350.9,91 H378.5 V114 M378.5,114 H406.1 V91 M406.1,91 H433.6 V114 M433.6,114 H461.2 V91 M461.2,91 H488.8 V114 M488.8,114 H516.3 V91 M516.3,91 H543.9 V114 M543.9,114 H571.4 V91 M571.4,91 H599.0 V114 M599.0,114 H626.6 V91 M626.6,91 H654.1 V114 M654.1,114 H681.7 V91 M681.7,91 H709.2 V114 M709.2,114 H736.8 V91 M736.8,91 H764.4 V114 M764.4,114 H791.9 V91 M791.9,91 H819.5 V114 M819.5,114 H847.1 V91 M847.1,91 H874.6 V114 M874.6,114 H902.2 V91 M902.2,91 H929.8 V114 M929.8,114 H957.3 V91 M957.3,91 H984.9 V114 M984.9,114 H1012.4 V91 M1012.4,91 H1040.0" stroke="#42e4b0" stroke-width="2" fill="none"/>
+<text x="14" y="148" fill="#d6e7f7" font-family="monospace" font-size="13">rst_n</text>
+<path d=" M158.0,135 H1040.0" stroke="#42e4b0" stroke-width="2" fill="none"/>
+<text x="14" y="192" fill="#d6e7f7" font-family="monospace" font-size="13">muldiv_busy</text>
+<path d=" M158.0,202 H295.8 V179 M295.8,179 H516.3 V202 M516.3,202 H571.4 V179 M571.4,179 H1040.0" stroke="#42e4b0" stroke-width="2" fill="none"/>
+<text x="14" y="236" fill="#d6e7f7" font-family="monospace" font-size="13">md_start</text>
+<path d=" M158.0,246 H295.8 V223 M295.8,223 H350.9 V246 M350.9,246 H571.4 V223 M571.4,223 H626.6 V246 M626.6,246 H1040.0" stroke="#42e4b0" stroke-width="2" fill="none"/>
+<text x="14" y="280" fill="#d6e7f7" font-family="monospace" font-size="13">md_done</text>
+<path d=" M158.0,290 H461.2 V267 M461.2,267 H516.3 V290 M516.3,290 H1040.0" stroke="#42e4b0" stroke-width="2" fill="none"/>
+<text x="14" y="324" fill="#d6e7f7" font-family="monospace" font-size="13">md_wb_valid</text>
+<path d=" M158.0,334 H516.3 V311 M516.3,311 H571.4 V334 M571.4,334 H1040.0" stroke="#42e4b0" stroke-width="2" fill="none"/>
+<text x="14" y="368" fill="#d6e7f7" font-family="monospace" font-size="13">state</text>
+<rect x="158.0" y="354" width="192.9" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="254.5" y="371" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">IDLE</text>
+<rect x="350.9" y="354" width="110.2" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="406.1" y="371" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">MUL_RUN</text>
+<rect x="461.2" y="354" width="55.1" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="488.8" y="371" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">DONE</text>
+<rect x="516.3" y="354" width="110.2" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="571.4" y="371" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">IDLE</text>
+<rect x="626.6" y="354" width="413.4" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="833.3" y="371" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">DIV_RUN</text>
+<text x="14" y="412" fill="#d6e7f7" font-family="monospace" font-size="13">pc_out</text>
+<rect x="158.0" y="398" width="27.6" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<rect x="185.6" y="398" width="55.1" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<rect x="240.7" y="398" width="55.1" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<rect x="295.8" y="398" width="275.6" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="433.6" y="415" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">0000000C</text>
+<rect x="571.4" y="398" width="468.6" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="805.7" y="415" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">00000010</text>
+<text x="14" y="456" fill="#d6e7f7" font-family="monospace" font-size="13">instr_out</text>
+<rect x="158.0" y="442" width="27.6" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<rect x="185.6" y="442" width="55.1" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<rect x="240.7" y="442" width="55.1" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<rect x="295.8" y="442" width="275.6" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="433.6" y="459" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">0220C233</text>
+<rect x="571.4" y="442" width="468.6" height="25" fill="#12354a" stroke="#43c7dc" stroke-width="1"/>
+<text x="805.7" y="459" text-anchor="middle" fill="#aeeaf2" font-family="monospace" font-size="11">0220E2B3</text>
+</svg>
