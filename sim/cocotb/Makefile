@@ -1,7 +1,7 @@
 SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
 
-RTL_DIR := $(PWD)/../../EdgeRV32_SoC.srcs/sources_1/new
+RTL_DIR := $(CURDIR)/../../EdgeRV32_SoC.srcs/sources_1/new
 
 VERILOG_SOURCES := \
 	$(RTL_DIR)/rv32i_pipe_pkg.sv \
