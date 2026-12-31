@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798707141" />
+    <testcase name="test_apb_reg_slave" classname="test_apb" file="/mnt/d/EdgeRV32_SoC/apb_reg_slave/test_apb.py" lineno="49" time="0.013186216354370117" sim_time_ns="990.001" ratio_time="75078.47386956443" />
+  </testsuite>
+</testsuites>

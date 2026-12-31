@@ -1,19 +1,126 @@
-# EdgeRV32_SoC
+# EdgeRV32 SoC
 
-A SystemVerilog/Verilog RISC-V processor project targeting the AMD/Xilinx Artix-7 FPGA. The project includes a single-cycle RV32I design, a five-stage RV32I pipeline, an RV32M multiply/divide unit, a combined `rv32im_top`, simulation benches, Vivado project files, and implementation results.
+**RISC-V RTL design · RV32IM · FPGA implementation · Hardware verification**
 
-The recorded implementation uses a **100 MHz** clock constraint on `xc7a12ticsg325-1L`. The routed report records **+0.018 ns** worst setup slack and **0.074 W** estimated on-chip power. See the [reports](docs/reports/) for the original results and the [reference video](docs/reference/timing-closure.mp4) for the timing-closure walkthrough.
+A progression from a single-cycle RV32I core to a five-stage pipeline, an RV32M arithmetic unit, and an Artix-7 implementation. The repository includes SystemVerilog/Verilog RTL, self-checking testbenches, simulation artifacts, implementation reports and a standalone APB register slave.
 
-## Contents
+| Recorded milestone | Result |
+| --- | --- |
+| FPGA target | AMD/Xilinx Artix-7, `xc7a12ticsg325-1L` |
+| Clock constraint | 100 MHz / 10 ns |
+| Routed setup slack | +0.018 ns |
+| Routed hold slack | +0.041 ns |
+| Top-level XSim smoke test | 0 errors, 80 busy cycles, 5 M writeback pulses |
+| Estimated on-chip power | 0.074 W, medium confidence |
 
-- [Architecture](#architecture)
-- [Instruction support](#instruction-support)
-- [Memory map](#memory-map)
-- [Simulation and waveforms](#simulation-and-waveforms)
-- [FPGA implementation](#fpga-implementation)
-- [Getting started](#getting-started)
-- [Repository layout](#repository-layout)
-- [Scope and limitations](#scope-and-limitations)
+## Project progression
+
+The phases below organize the implemented work by engineering dependency. They are not dated release records.
+
+```mermaid
+flowchart LR
+  A["1 · RV32I baseline"] --> B["2 · Five-stage pipeline"]
+  B --> C["3 · RV32M integration"]
+  C --> D["4 · Verification"]
+  D --> E["5 · FPGA implementation"]
+  D --> F["6 · Standalone APB exercise"]
+```
+
+| Phase | Engineering advancement | Evidence |
+| --- | --- | --- |
+| 1 · RV32I baseline | Built the single-cycle datapath with ALU, decode, immediates, register file and memory. | `rv32i_single_cycle` and component benches |
+| 2 · Pipeline | Added IF/ID/EX/MEM/WB staging, forwarding, load-use stalls and redirect flushing. | `rv32i_pipeline`, `hazard_unit`, pipeline bench |
+| 3 · RV32M | Added multiply variants and iterative restoring division with signed handling and special cases. | `muldiv_unit`, `rv32im_top`, M-unit bench |
+| 4 · Verification | Added directed HDL benches, XSim waveforms, Cocotb checks and a C++ Verilator harness. | `sim/`, smoke image and recorded VCD |
+| 5 · FPGA implementation | Registered arithmetic paths and ran synthesis, placement and routing against a 10 ns constraint. | Routed timing/power and placed utilization reports |
+| 6 · APB peripheral | Developed a standalone zero-wait-state register slave with byte strobes and error responses. | `sim/apb/` and recorded Cocotb result |
+
+## Verification flow
+
+```mermaid
+flowchart LR
+  RTL["RTL + smoke image"] --> X["Vivado XSim / HDL benches"]
+  RTL --> V["Verilator / C++ harness"]
+  RTL --> C["Cocotb / Python assertions"]
+  X --> W["VCD and waveform plots"]
+  V --> W
+  X --> I["Vivado synthesis and implementation"]
+  I --> R["Timing, utilization and power reports"]
+```
+
+The XSim smoke bench checks status flags and PC stability during sustained M-unit stalls. The Cocotb and C++ harnesses also check reset and PC-to-instruction checkpoints. These checks establish smoke-test behavior for the included image. They do not establish complete architectural compliance or every register result.
+
+### Recorded simulation waveforms
+
+The following graphs are rendered from the included XSim VCD, with a 10 ns clock period.
+
+![Multiply and stall waveform](docs/figures/wave-multiply.svg)
+
+![Iterative divide and writeback waveform](docs/figures/wave-divide.svg)
+
+### Timing and resource graphs
+
+![Placed resource utilization and setup slack](docs/figures/implementation.svg)
+
+The resource bars use the placed utilization report. The earlier −0.308 ns setup slack is a walkthrough snapshot. The final +0.018 ns value comes from the routed report. The narrow positive margin applies to the recorded constraints.
+
+## Walkthrough frames
+
+These images are frames from the supplied [timing-closure video](docs/reference/timing-closure.mp4). They are presentation views of the flow. The original Vivado reports and VCD provide the recorded tool outputs.
+
+![Verification walkthrough frame](docs/screenshots/video-05.png)
+
+![Timing bottleneck walkthrough frame](docs/screenshots/video-15.png)
+
+![Register staging walkthrough frame](docs/screenshots/video-25.png)
+
+![Final results walkthrough frame](docs/screenshots/video-35.png)
+
+## Tools and evidence
+
+| Tool | Use |
+| --- | --- |
+| Vivado 2026.2 | RTL project, synthesis, placement, routing, timing and power reports |
+| Vivado XSim | Behavioral simulation and VCD capture |
+| Verilator | RTL compilation and C++ simulation harness |
+| Cocotb | Python-based self-checking processor and APB tests |
+| Python | VCD-to-SVG rendering and Cocotb tests |
+| Tcl | Vivado project recreation and waveform capture |
+| GTKWave | Optional VCD viewer via the Verilator Makefile |
+
+## Standalone APB register slave
+
+The APB exercise is separate from `rv32im_top`. It implements a SETUP/ACCESS transaction with `PREADY` asserted, byte-masked writes through `PSTRB`, and `PSLVERR` on unmapped accesses or writes to the read-only status register.
+
+| Offset | Register | Access |
+| --- | --- | --- |
+| `0x00` | CTRL | Read/write |
+| `0x04` | STATUS | Read-only, reset signature `0xA5` |
+| `0x08` | DATA_IN | Read/write |
+| `0x0C` | DATA_OUT | Read/write |
+
+The supplied Cocotb test covers reset, read/write, byte strobes, error responses and 20 randomized write/read transactions. The supplied result XML records one test case without a failure element. See [APB result](docs/reports/cocotb-apb-results.xml) and [processor result](docs/reports/cocotb-rv32im-results.xml).
+
+## Open-source simulation
+
+Use a shell with Verilator, a C++ compiler and Make installed. Cocotb runs additionally require Python, Cocotb and `cocotb-config` on PATH. The commands below assume a Unix-like shell such as WSL or Linux.
+
+```sh
+cd sim/verilator
+make lint
+make sim
+# Optional, with GTKWave installed
+make wave
+```
+
+From the repository root, run the Cocotb tests independently.
+
+```sh
+make -C sim/cocotb
+make -C sim/apb
+```
+
+The processor simulator reads `rv32im_smoke.hex` relative to its working directory. The simulation folders contain copies of the smoke image for this purpose. Run from the indicated directories so the image is found.
 
 ## Architecture
 
